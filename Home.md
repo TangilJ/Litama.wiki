@@ -43,7 +43,7 @@ Example of success:
 ```
 
 ### `join` - Join a game
-Format: `create [matchId]`
+Format: `join [matchId]`
 
 When you use this command, you will automatically be subscribed to all future game state broadcasts of this game.
 
