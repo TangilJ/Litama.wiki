@@ -1,4 +1,4 @@
-Documentation for the Litama server, a server for the Onitama board game.
+Documentation for Litama, a server for the Onitama board game.
    - Found at https://litama.herokuapp.com
    - Source code at https://github.com/TheBlocks/Litama
 
