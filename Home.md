@@ -148,7 +148,7 @@ Example of failure:
 ```
 
 ## Python client
-Here is a Python client to test out the server. Note that you need to press Enter whenever you are expecting multiple server responses (i.e. after a `create`, `join`, `move`, or `spectate` command).
+Here is a Python client to test out the server. Note that you need to press enter whenever you are expecting multiple server responses (i.e. after a `create`, `join`, `move`, or `spectate` command).
 
 ```python
 import asyncio
