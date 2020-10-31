@@ -31,9 +31,9 @@ Format: `create`
 When you use this command, you will automatically be subscribed to all future game state broadcasts of this game. There is no immediate game state response from the server after the `create` command, but the game state will be broadcast when someone joins the game.
 
 Return:
-- `matchId` - You must give this ID to your opponent so that they can connect to the game.
-- `token` - Use this token to make moves during the game. Do not share this.
-- `color` - Your assigned color for the game. Whenever a `"state"` message is broadcast it will contain data on whose turn it is, therefore you don't need to keep track of card colors.
+- `matchId` (string) - You must give this ID to your opponent so that they can connect to the game.
+- `token` (string) - Use this token to make moves during the game. Do not share this.
+- `color` (string) - Your assigned color for the game. Whenever a `"state"` message is broadcast it will contain data on whose turn it is, therefore you don't need to keep track of card colors.
     - Can be either `"blue"` or `"red"`
 
 Example of success:
@@ -50,8 +50,8 @@ When you use this command, you will automatically be subscribed to all future ga
 After a successful join, you will receive 2 messages from the server: one to confirm the join and one which broadcasts the state seeing as the game has started.
 
 Return:
-- `token` - Same as `create` command.
-- `color` - Same as `create` command.
+- `token` (string) - Same as `create` command.
+- `color` (string) - Same as `create` command.
 
 Example of success:
 ```
