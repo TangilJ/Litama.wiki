@@ -154,7 +154,7 @@ Here is a Python client to test out the server. Note that you need to press ente
 import asyncio
 import websockets
 
-async def hello():
+async def litama():
     uri = "wss://litama.herokuapp.com"
     async with websockets.connect(uri) as websocket:
         while True:
@@ -170,5 +170,5 @@ async def hello():
             print(f">>> {received}")
             
 
-asyncio.get_event_loop().run_until_complete(hello())
+asyncio.get_event_loop().run_until_complete(litama())
 ```
