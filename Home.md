@@ -161,8 +161,8 @@ Example:
 
 ```json
 {
-    "messageType":"move",
-    "matchId":"5f9e0312cf7016b31ea197c0"
+    "messageType": "move",
+    "matchId": "5f9e0312cf7016b31ea197c0"
 }
 ```
 
@@ -179,8 +179,8 @@ Example:
 
 ```json
 {
-    "messageType":"spectate",
-    "matchId":"5f9e0312cf7016b31ea197c0"
+    "messageType": "spectate",
+    "matchId": "5f9e0312cf7016b31ea197c0"
 }
 ```
 
