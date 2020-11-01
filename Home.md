@@ -166,7 +166,7 @@ Example:
 }
 ```
 
-### specate
+### spectate
 
 Just replies to let you know it succeeded.
 
