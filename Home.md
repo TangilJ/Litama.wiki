@@ -6,7 +6,7 @@ See the end of this document for a Python client example.
 
 ## Connecting
 
-Connect to the server at `wss://litama.herokuapp.com` using Websockets. Note that you can also use the `ws` protocol instead of `wss`, but your connection will not be secure.
+Connect to the server at `wss://litama.herokuapp.com` with WebSocket. Note that you can also use the `ws` protocol instead of `wss`, but your connection will not be secure.
 
 After connecting, you will be able to send commands and receive data from the server.
 
