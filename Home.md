@@ -65,6 +65,7 @@ The possible values for `"messageType"` are:
 - `"join"`
 - `"state"`
 - `"move"`
+- `"spectate"`
 - `"error"`
 
 These mirror the commands because they are usually sent in response to one of these. The format of each is described below.
@@ -161,6 +162,24 @@ Example:
 ```json
 {
     "messageType":"move",
+    "matchId":"5f9e0312cf7016b31ea197c0"
+}
+```
+
+### specate
+
+Just replies to let you know it succeeded.
+
+Fields:
+
+- `messageType` (string)
+- `matchId` (string)
+
+Example:
+
+```json
+{
+    "messageType":"spectate",
     "matchId":"5f9e0312cf7016b31ea197c0"
 }
 ```
