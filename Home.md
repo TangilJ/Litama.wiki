@@ -68,7 +68,7 @@ The possible values for `"messageType"` are:
 - `"spectate"`
 - `"error"`
 
-These mirror the commands because they are usually sent in response to one of these. The format of each is described below.
+These mirror the commands because a reply is sent in response to a command. The messageType of the reply will almost always be the same as the command you just used (exceptions include error and state messages). The format of each is described below.
 
 ### create
 
