@@ -21,6 +21,8 @@ Format: `create`
 
 When you use this command, you will automatically be subscribed to all future game state broadcasts of this game. There is no immediate game state response from the server after the `create` command, but the game state will be broadcast when someone joins the game.
 
+Example: `create`
+
 ### `join` - Join a game
 
 Format: `join [matchId]`
@@ -29,11 +31,15 @@ When you use this command, you will automatically be subscribed to all future ga
 
 After a successful join, you will receive 2 messages from the server: one to confirm the join and one which broadcasts the state seeing as the game has started.
 
+Example: `join 5fa04e6ec83ffd1ff3e70217`
+
 ### `state` - Get the game state for a game
 
 Format: `state [matchId]`
 
 Request the state of the game. This usually not required, because `create`, `join`, and `spectate` automatically subscribe you to receive the state message whenever the game state changes.
+
+Example: `state 5fa04e6ec83ffd1ff3e70217`
 
 ### `move` - Make a move on the board
 
@@ -44,6 +50,8 @@ Format: `move [matchId] [token] [move] [card]`
 
 The server responds to this command with a confirmation that the move was made. If you are on a connection that has been subscribed to the game state (i.e. you sent a `create`, `join`, or `spectate` command), you will receive the game state as well.
 
+Example: `move 5fa04e6ec83ffd1ff3e70217 DpEI2fMXGur0yKKLPljlLjrbDegn53RN a1b1 crab`
+
 ### `spectate` - Subscribe to a game's state broadcasts
 
 Format: `spectate [matchId]`
@@ -51,6 +59,8 @@ Format: `spectate [matchId]`
 This command subscribes you to all future game state broadcasts of this game. This is useful as a spectator or if you lose the original connection to the server and need to be notified on game states on a new connection.
 
 After a successful spectate command, you will receive 2 messages from the server: one to confirm the spectate command and one which broadcasts the current game state.
+
+Example: `spectate 5fa04e6ec83ffd1ff3e70217`
 
 ## Server Responses
 
