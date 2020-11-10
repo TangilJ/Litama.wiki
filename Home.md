@@ -39,8 +39,8 @@ Example: `state 5fa04e6ec83ffd1ff3e70217`
 
 Format: `move [matchId] [token] [card] [move]`
 
-- For `[move]`, letters are used for columns and numbers are used for rows. This is the same as in chess.
 - `[card]` must be in lowercase.
+- For `[move]`, letters are used for columns and numbers are used for rows. This is the same as in chess.
 
 The server responds to this command with a confirmation that the move was made. If you are on a connection that has been subscribed to the game state (i.e. you sent a `spectate` command), you will receive the game state as well in a following message.
 
