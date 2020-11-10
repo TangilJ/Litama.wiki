@@ -19,17 +19,11 @@ After connecting, you will be able to send commands and receive data from the se
 
 Format: `create`
 
-When you use this command, you will automatically be subscribed to all future game state broadcasts of this game. There is no immediate game state response from the server after the `create` command, but the game state will be broadcast when someone joins the game.
-
 Example: `create`
 
 ### `join` - Join a game
 
 Format: `join [matchId]`
-
-When you use this command, you will automatically be subscribed to all future game state broadcasts of this game.
-
-After a successful join, you will receive 2 messages from the server: one to confirm the join and one which broadcasts the state seeing as the game has started.
 
 Example: `join 5fa04e6ec83ffd1ff3e70217`
 
@@ -37,26 +31,26 @@ Example: `join 5fa04e6ec83ffd1ff3e70217`
 
 Format: `state [matchId]`
 
-Request the state of the game. This usually not required, because `create`, `join`, and `spectate` automatically subscribe you to receive the state message whenever the game state changes.
+Request the state of the game. This is the same information given to you if you have subscribed to a game state with the `spectate` command.
 
 Example: `state 5fa04e6ec83ffd1ff3e70217`
 
 ### `move` - Make a move on the board
 
-Format: `move [matchId] [token] [move] [card]`
+Format: `move [matchId] [token] [card] [move]`
 
-- For `[move]`, letters are used for rows and numbers are used for columns. This is contrary to chess, but it seems that this is the standard for Onitama.
+- For `[move]`, letters are used for columns and numbers are used for rows. This is the same as in chess.
 - `[card]` must be in lowercase.
 
-The server responds to this command with a confirmation that the move was made. If you are on a connection that has been subscribed to the game state (i.e. you sent a `create`, `join`, or `spectate` command), you will receive the game state as well.
+The server responds to this command with a confirmation that the move was made. If you are on a connection that has been subscribed to the game state (i.e. you sent a `spectate` command), you will receive the game state as well in a following message.
 
-Example: `move 5fa04e6ec83ffd1ff3e70217 DpEI2fMXGur0yKKLPljlLjrbDegn53RN a1b1 crab`
+Example: `move 5fa04e6ec83ffd1ff3e70217 DpEI2fMXGur0yKKLPljlLjrbDegn53RN crab a1a2`
 
 ### `spectate` - Subscribe to a game's state broadcasts
 
 Format: `spectate [matchId]`
 
-This command subscribes you to all future game state broadcasts of this game. This is useful as a spectator or if you lose the original connection to the server and need to be notified on game states on a new connection.
+This command subscribes you to all future game state broadcasts of this game. This is useful after you create or join a game, or as a spectator.
 
 After a successful spectate command, you will receive 2 messages from the server: one to confirm the spectate command and one which broadcasts the current game state.
 
@@ -129,7 +123,7 @@ Fields:
 - `currentTurn` (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
 - `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
 - `startingCards` - Same as `cards` but for the cards at the start of the game.
-- `moves` (string array) - Contains all the moves that have been made. Moves are in `"move:card"` format. E.g. `"e1d1:boar"`
+- `moves` (string array) - Contains all the moves that have been made. Moves are in `"card:move"` format. E.g. `"boar:e1e2"`
 - `board` (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a differnt piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master.
 - `gameState` (string) - Either `"waiting for player"` (when only 1 player has joined), `"in progress"`, or `"ended"`.
 - `winner` (string) - Either `"blue"`, `"red"`, or `"none"`.
@@ -151,7 +145,7 @@ Example:
         "red": ["tiger", "crane"],
         "side": "ox"
     },
-    "moves": ["a1b2:elephant"],
+    "moves": ["elephant:a1b2"],
     "board": "1021101000000000000033433",
     "gameState": "in progress",
     "winner": "none"
@@ -214,7 +208,7 @@ Example:
 
 ## Python client
 
-Here is a Python client to test out the server. Note that you need to press enter whenever you are expecting multiple server responses (i.e. after a `create`, `join`, `move`, or `spectate` command).
+Here is a Python client to test out the server. Note that you need to press enter whenever you are expecting multiple server responses (i.e. after a `spectate` command or after any other command when subscribed to a game state).
 
 ```python
 import asyncio
