@@ -81,7 +81,6 @@ Fields:
 - `messageType` (string)
 - `matchId` (string) - You must give this ID to your opponent so that they can connect to the game.
 - `token` (string) - Use this token to make moves during the game. Do not share this.
-- `color` (string) - Your assigned color for the game. Whenever a `"state"` message is broadcast it will contain data on whose turn it is, therefore you don't need to keep track of card colors. Can be either `"blue"` or `"red"`
 
 Example:
 
@@ -89,8 +88,7 @@ Example:
 {
     "messageType": "create",
     "matchId": "5f9e0312cf7016b31ea197c0",
-    "token": "waN5rQjbbZJcPs4QuejoApUqDzcqcPSe",
-    "color": "blue"
+    "token": "waN5rQjbbZJcPs4QuejoApUqDzcqcPSe"
 }
 ```
 
@@ -101,7 +99,6 @@ Fields:
 - `messageType` (string)
 - `matchId` (string) - The id of the match that you just joined.
 - `token` (string) - Same as `create` command.
-- `color` (string) - Same as `create` command.
 
 Example
 
@@ -109,8 +106,7 @@ Example
 {
     "messageType": "join",
     "matchId": "5f9e0312cf7016b31ea197c0",
-    "token": "DpEI2fMXGur0yKKLPljlLjrbDegn53RN",
-    "color": "red"
+    "token": "DpEI2fMXGur0yKKLPljlLjrbDegn53RN"
 }
 ```
 
@@ -119,7 +115,7 @@ Example
 Fields:
 
 - `messageType` (string)
-- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Note that the value will be `null` if a player has not connected yet.
+- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Note that both values will be the username of the first player if a second player has not connected yet. This is to prevent bruteforcing a desired side.
 - `matchId` (string)
 - `currentTurn` (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
 - `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
