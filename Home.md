@@ -81,6 +81,7 @@ Fields:
 - `messageType` (string)
 - `matchId` (string) - You must give this ID to your opponent so that they can connect to the game.
 - `token` (string) - Use this token to make moves during the game. Do not share this.
+- `index` (int) - Keep track of this to know which side you are on. You need to check the `state` packet to see which side is your index.
 
 Example:
 
@@ -88,7 +89,8 @@ Example:
 {
     "messageType": "create",
     "matchId": "5f9e0312cf7016b31ea197c0",
-    "token": "waN5rQjbbZJcPs4QuejoApUqDzcqcPSe"
+    "token": "waN5rQjbbZJcPs4QuejoApUqDzcqcPSe",
+    "index": 0
 }
 ```
 
@@ -99,6 +101,7 @@ Fields:
 - `messageType` (string)
 - `matchId` (string) - The id of the match that you just joined.
 - `token` (string) - Same as `create` command.
+- `index` (int) - Same as `create` command.
 
 Example
 
@@ -106,7 +109,8 @@ Example
 {
     "messageType": "join",
     "matchId": "5f9e0312cf7016b31ea197c0",
-    "token": "DpEI2fMXGur0yKKLPljlLjrbDegn53RN"
+    "token": "DpEI2fMXGur0yKKLPljlLjrbDegn53RN",
+    "index": 1
 }
 ```
 
@@ -115,7 +119,8 @@ Example
 Fields:
 
 - `messageType` (string)
-- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Note that both values will be the username of the first player if a second player has not connected yet. This is to prevent bruteforcing a desired side.
+- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Both values will be the username of the first player if a second player has not connected yet. This is to prevent bruteforcing a desired side.
+- `indices` (JSON object containing ints) - The indices associated to each side. Both values will be 0 if a second player has not connected yet.
 - `matchId` (string)
 - `currentTurn` (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
 - `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
@@ -133,6 +138,10 @@ Example:
     "usernames": {
         "red": "username1",
         "blue": "username2"
+    },
+    "indices": {
+        "red": 1,
+        "blue": 0
     },
     "matchId": "5f9e0312cf7016b31ea197c0",
     "currentTurn": "red",
