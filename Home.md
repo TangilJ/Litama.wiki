@@ -17,15 +17,15 @@ After connecting, you will be able to send commands and receive data from the se
 
 ### `create` - Create a game
 
-Format: `create`
+Format: `create [username]`
 
-Example: `create`
+Example: `create SomeUsername`
 
 ### `join` - Join a game
 
-Format: `join [matchId]`
+Format: `join [matchId] [username]`
 
-Example: `join 5fa04e6ec83ffd1ff3e70217`
+Example: `join 5fa04e6ec83ffd1ff3e70217 AnotherUsername`
 
 ### `state` - Get the game state for a game
 
@@ -44,7 +44,7 @@ Format: `move [matchId] [token] [card] [move]`
 
 The server responds to this command with a confirmation that the move was made. If you are on a connection that has been subscribed to the game state (i.e. you sent a `spectate` command), you will receive the game state as well in a following message.
 
-Example: `move 5fa04e6ec83ffd1ff3e70217 DpEI2fMXGur0yKKLPljlLjrbDegn53RN crab a1a2`
+Example: `move 5fa04e6ec83ffd1ff3e70217 DpEI2fMXGur0yKKLPljlLjrbDegn53RN boar a1a2`
 
 ### `spectate` - Subscribe to a game's state broadcasts
 
@@ -119,11 +119,12 @@ Example
 Fields:
 
 - `messageType` (string)
+- `usernames` (JSON object containing strings) - The usernames of the players connected to the match.
 - `matchId` (string)
 - `currentTurn` (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
 - `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
 - `startingCards` - Same as `cards` but for the cards at the start of the game.
-- `moves` (string array) - Contains all the moves that have been made. Moves are in `"card:move"` format. E.g. `"boar:e1e2"`
+- `moves` (string array) - Contains all the moves that have been made. Moves are in `"card:move"` format. E.g. `"boar:e1e2"`.
 - `board` (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a differnt piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master.
 - `gameState` (string) - Either `"waiting for player"` (when only 1 player has joined), `"in progress"`, or `"ended"`.
 - `winner` (string) - Either `"blue"`, `"red"`, or `"none"`.
@@ -133,6 +134,10 @@ Example:
 ```json
 {
     "messageType": "state",
+    "usernames": {
+        "red": "username1",
+        "blue": "username2"
+    },
     "matchId": "5f9e0312cf7016b31ea197c0",
     "currentTurn": "red",
     "cards": {
