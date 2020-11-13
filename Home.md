@@ -119,7 +119,7 @@ Example
 Fields:
 
 - `messageType` (string)
-- `usernames` (JSON object containing strings) - The usernames of the players connected to the match.
+- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Note that the value will be `null` if a player has not connected yet.
 - `matchId` (string)
 - `currentTurn` (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
 - `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
