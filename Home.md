@@ -126,7 +126,7 @@ Fields:
 - `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
 - `startingCards` - Same as `cards` but for the cards at the start of the game.
 - `moves` (string array) - Contains all the moves that have been made. Moves are in `"card:move"` format. E.g. `"boar:e1e2"`.
-- `board` (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a different piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master. See https://l0laapk3.github.io/Onitama-client to see how the board is laid out.
+- `board` (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a different piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master. See https://git.io/onitama to see how the board is laid out.
 - `gameState` (string) - Either `"waiting for player"` (when only 1 player has joined), `"in progress"`, or `"ended"`.
 - `winner` (string) - Either `"blue"`, `"red"`, or `"none"`.
 
