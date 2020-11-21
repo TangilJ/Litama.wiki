@@ -205,7 +205,7 @@ Example:
 - `messageType` (string)
 - `matchId` (string)
 - `error` (string) - An error message. One of `"Invalid command sent"`, `"Match not found"`, `"Not allowed to join"`, `"Game ended"`, `"Token is incorrect"`, `"'move' or 'card' not given properly"`, `"Cannot move opponent's pieces or empty squares"`, or `"Invalid move"`.
-- `command` (string) - Shows which command this error is a response to
+- `query` (string) - Shows which command this error is a response to
 
 Example:
 
@@ -214,7 +214,7 @@ Example:
     "messageType": "error",
     "matchId": "5f9e0312cf7016b31ea197c0",
     "error": "Invalid move",
-    "command": "move"
+    "query": "move"
 }
 ```
 
