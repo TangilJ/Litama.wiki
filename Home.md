@@ -119,16 +119,17 @@ Example
 Fields:
 
 - `messageType` (string)
-- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Both values will be the username of the first player if a second player has not connected yet. This is to prevent bruteforcing a desired side.
-- `indices` (JSON object containing ints) - The indices associated to each side. Both values will be 0 if a second player has not connected yet.
-- `matchId` (string)
-- `currentTurn` (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
-- `cards` (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
-- `startingCards` - Same as `cards` but for the cards at the start of the game.
-- `moves` (string array) - Contains all the moves that have been made. Moves are in `"card:move"` format. E.g. `"boar:e1e2"`.
-- `board` (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a different piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master. See https://git.io/onitama to see how the board is laid out.
 - `gameState` (string) - Either `"waiting for player"` (when only 1 player has joined), `"in progress"`, or `"ended"`.
-- `winner` (string) - Either `"blue"`, `"red"`, or `"none"`.
+- `usernames` (JSON object containing strings) - The usernames of the players connected to the match. Both values will be the username of the first player if a second player has not connected yet. This is to prevent bruteforcing a desired side.
+- `matchId` (string)
+- `indices`* (JSON object containing ints) - The indices associated to each side.
+- `currentTurn`* (string) - Either `"blue"` or `"red"` and indicates who must make the next move.
+- `cards`* (JSON object containing string and 2 string arrays) - Contains the cards in play for each player and on the side.
+- `startingCards`* - Same as `cards` but for the cards at the start of the game.
+- `moves`* (string array) - Contains all the moves that have been made. Moves are in `"card:move"` format. E.g. `"boar:e1e2"`.
+- `board`* (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a different piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master. See https://git.io/onitama to see how the board is laid out.
+- `winner`* (string) - Either `"blue"`, `"red"`, or `"none"`.
+* Only included in games with a `gameState` of `in progress` or `ended`.
 
 Example:
 
