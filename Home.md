@@ -130,7 +130,7 @@ Fields:
 - `board`* (string) - String representation of the current board. The leftmost digit is blue side. Each number represents a different piece, where 0 = no piece, 1 = blue student, 2 = blue master, 3 = red student, 4 = red master. See https://git.io/onitama to see how the board is laid out. The first character represents the piece of a1, second on b1, then c1, etc.
 - `winner`* (string) - Either `"blue"`, `"red"`, or `"none"`.
 
-fields marked with * are only included in games with a `gameState` of `in progress` or `ended`.
+Fields marked with * are only included in games with a `gameState` of `in progress` or `ended`.
 
 Example:
 
