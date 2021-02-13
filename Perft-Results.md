@@ -53,3 +53,21 @@ Depth 7: 39359208
 Depth 8: 537916817
 Depth 9: 7911362621
 ```
+
+```
+Perft starting configuration:
+blue = monkey, tiger
+red = crab, dragon
+side = mantis
+(red starts)
+
+Depth 1: 11
+Depth 2: 143
+Depth 3: 1807
+Depth 4: 23949
+Depth 5: 325011
+Depth 6: 4619275
+Depth 7: 64873385
+Depth 8: 949933361
+Depth 9: 13734198945
+```
